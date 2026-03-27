@@ -1,0 +1,281 @@
+body {
+    background-color: black;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0%;
+}
+
+.profiles {
+    display: flex;
+    gap: 35px;
+}
+
+.profile {
+    text-align: center;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: 400ms ease-out;
+    transform-origin: center;
+    transform: scale(1);
+}
+
+.profile:hover {
+    transform: scale(1.06);
+}
+
+.profile img {
+    border-radius: 6px;
+    border: 4px solid transparent;
+    transition: box-shadow 250ms ease-out;
+}
+
+.profile:hover img {
+    box-shadow: 0px 0px 25px 3px rgba(255, 255, 255, 0.966);
+
+}
+
+.profile img:focus,
+.mudarnome:focus {
+    outline: none;
+}
+
+.profile p {
+    margin-top: 10px;
+    font-size: 18px;
+    font-style: arial;
+    letter-spacing: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile,
+    .profile img {
+        transition: none;
+    }
+}
+
+h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    text-align: center;
+    margin-top: 5px;
+    font-size: 50px;
+    color: #e50914;
+    font-weight: bold;
+    text-shadow: #fff 1px 0 50px;
+    letter-spacing: 3px;
+}
+
+h2 {
+    font-family: sans-serif;
+    text-align: center;
+    margin-top: 5px;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+p {
+    font-family: sans-serif;
+    font-weight: bold;
+}
+
+.duvida img {
+
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    border-radius: 50%;
+    border: 2px;
+    cursor: pointer;
+}
+
+@media (prefers-color-scheme: light) {
+    .duvida img {
+        filter: invert(1);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .duvida img {
+        filter: invert(1);
+    }
+}
+
+.idioma {
+    border: 2px;
+    top: 10px;
+    right: 10px;
+    position: absolute;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.mudarnome {
+    cursor: pointer;
+    filter: invert(0);
+    border-radius: 50%;
+    margin-top: 2px;
+    width: 30px;
+    height: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, visibility 200ms ease;
+    pointer-events: none;
+}
+
+@media (prefers-color-scheme: light) {
+    .mudarnome {
+        filter: invert(1);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .mudarnome {
+        filter: invert(1);
+    }
+}
+
+.profile:hover .mudarnome {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+@media (max-width: 480px) {
+  .profiles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-height: 55vh;
+  }
+  
+  .profile img { width: 100px; } /* reduz um pouco mais */
+  .profile p { font-size: 14px; }
+  
+  h1 { font-size: 32px; margin: 0; } /* menor margin */
+  h2 { font-size: 16px; margin: 3px 0 10px 0; }
+}
+
+@media (max-width: 768px) {
+  .profiles { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+  .profile img { width: 160px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile,
+  .profile img {
+    transition: none;
+  }
+}
+
+/* === Estado Ativo (Perfil Clicado) === */
+.profile.active {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.1);
+  max-width: 320px;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.9);
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.profile.active img {
+  width: 240px;
+  border-radius: 12px;
+}
+
+.profile.active p {
+  font-size: 22px;
+  margin-top: 15px;
+}
+
+/* Perfis inativos desaparecem */
+.profile.inactive {
+  display: none;
+}
+
+/* Botão Voltar */
+.voltar-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(229, 9, 20, 0.85);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 200ms ease;
+  z-index: 1001;
+  display: none;
+}
+
+.voltar-btn:hover {
+  background: rgba(229, 9, 20, 1);
+  transform: scale(1.05);
+}
+
+.voltar-btn.show {
+  display: block;
+}
+
+/* === Mobile (até 480px) === */
+@media (max-width: 480px) {
+  .profile.active {
+    top: 45%;
+    max-width: 280px;
+    padding: 15px;
+  }
+
+  .profile.active img {
+    width: 200px;
+  }
+
+  .profile.active p {
+    font-size: 18px;
+  }
+
+  .voltar-btn {
+    padding: 10px 16px;
+    font-size: 14px;
+    top: 15px;
+    left: 15px;
+  }
+
+  main {
+    padding: 15px;
+  }
+}
+
+/* === Tablet (480px - 768px) === */
+@media (max-width: 768px) {
+  .profile.active {
+    top: 48%;
+    max-width: 300px;
+    padding: 18px;
+  }
+
+  .profile.active img {
+    width: 220px;
+  }
+
+  .profile.active p {
+    font-size: 20px;
+  }
+
+  .voltar-btn {
+    padding: 11px 18px;
+    font-size: 15px;
+  }
+}
+
+/* === Volta ao normal (desktop) === */
+.profile.active {
+  /* vai sobrescrever quando voltar */
+}
