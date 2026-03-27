@@ -17,48 +17,42 @@
         <!-- titulo da pagina -->
 
         <div class="profiles">
-            <div class="profile">
-                <img src="/assets/perfil1.png" alt="Perfil 1"
+            <div class="profile" data-profile-id="1">
+                <img src="assets/perfil1.png" alt="Perfil 1"
                     style="width: 200px; height: auto; display: block; margin: 0% auto;">
                 <p>Perfil 1</p>
-                <img src="/assets/editar.png" alt="icone de mudar nome" class="mudarnome">
+                <img src="assets/editar.png" alt="icone de mudar nome" class="mudarnome">
             </div>
 
             <!-- parte do perfil 1 -->
 
-            <div class="profile">
-                <img src="/assets/perfil2.png" alt="Perfil 2"
+            <div class="profile" data-profile-id="2">
+                <img src="assets/perfil2.png" alt="Perfil 2"
                     style="width: 200px; height: auto; display: block; margin: 0% auto;">
                 <p>Perfil 2</p>
-                <img src="/assets/editar.png" alt="icone de mudar nome" class="mudarnome">
+                <img src="assets/editar.png" alt="icone de mudar nome" class="mudarnome">
             </div>
             <!-- parte do perfil 2 -->
 
-            <div class="profile">
-                <img src="/assets/perfil3.png" alt="Perfil 3"
+            <div class="profile" data-profile-id="3">
+                <img src="assets/perfil3.png" alt="Perfil 3"
                     style="width: 200px; height: auto; display: block; margin: 0% auto;">
                 <p>Perfil 3</p>
-                <img src="/assets/editar.png" alt="icone de mudar nome" class="mudarnome" cursor="pointer">
+                <img src="assets/editar.png" alt="icone de mudar nome" class="mudarnome">
             </div>
             <!-- parte do perfil 3 -->
         </div>
-        </div>
 
         <section class="duvida">
-            <img src="/assets/duvida.png" alt="icon duvidas" style="width: 30px; height: auto;">
+            <img src="assets/duvida.png" alt="icon duvidas" style="width: 30px; height: auto;">
         </section>
 
         <section class="idioma">
-            <img src="/assets/bandeira.jpeg" alt="icon linguagem" style="width: 30px; height: 15px; ">
+            <img src="assets/bandeira.jpeg" alt="icon linguagem" style="width: 30px; height: 15px; ">
         </section>
     </main>
     <button id="theme-toggle" class="theme-btn">🌙 Modo Claro</button>
-</body>
-<!-- parte que mostra no site -->
-
-</html>
-
-<script>
+    <script>
   const themeToggle = document.getElementById('theme-toggle');
   const body = document.body;
 
@@ -66,4 +60,30 @@
     body.classList.toggle('light-mode');
     themeToggle.textContent = body.classList.contains('light-mode') ? '🌞 Modo Escuro' : '🌙 Modo Claro';
   });
+
+  // Funcionalidade para clicar nos perfis e acessar o catálogo
+  const perfis = [
+      { id: 1, nome: 'Perfil 1', imagem: 'assets/perfil1.png' },
+      { id: 2, nome: 'Perfil 2', imagem: 'assets/perfil2.png' },
+      { id: 3, nome: 'Perfil 3', imagem: 'assets/perfil3.png' }
+  ];
+
+  document.querySelectorAll('.profile').forEach(profile => {
+      profile.addEventListener('click', () => {
+          const profileId = parseInt(profile.getAttribute('data-profile-id'));
+          const perfilSelecionado = perfis.find(p => p.id === profileId);
+          
+          if (perfilSelecionado) {
+              localStorage.setItem('perfilAtivoNome', perfilSelecionado.nome);
+              localStorage.setItem('perfilAtivoImagem', perfilSelecionado.imagem);
+              window.location.href = 'catalogo/catalogo.html';
+          }
+      });
+  });
 </script>
+
+<script src="js/index.js"> </script>
+</body>
+<!-- parte que mostra no site -->
+
+</html>
