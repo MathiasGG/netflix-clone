@@ -51,10 +51,19 @@
         <section class="idioma">
             <img src="/assets/bandeira.jpeg" alt="icon linguagem" style="width: 30px; height: 15px; ">
         </section>
-
     </main>
-    
+    <button id="theme-toggle" class="theme-btn">🌙 Modo Claro</button>
 </body>
 <!-- parte que mostra no site -->
 
 </html>
+
+<script>
+  const themeToggle = document.getElementById('theme-toggle');
+  const body = document.body;
+
+  themeToggle.addEventListener('click', () => {
+    body.classList.toggle('light-mode');
+    themeToggle.textContent = body.classList.contains('light-mode') ? '🌞 Modo Escuro' : '🌙 Modo Claro';
+  });
+</script>
